@@ -20,6 +20,8 @@ no_std_allocator="-fno-builtin-malloc -fno-builtin-calloc -fno-builtin-realloc -
 m4_ifdef([AM_PROG_AR], [AM_PROG_AR])
 
 AC_PROG_CC
+AM_PROG_AS
+CCASFLAGS="$CCASFLAGS -mavx2 -march=znver2"
 AM_PROG_LEX
 AC_PROG_YACC
 
@@ -374,6 +376,16 @@ AS_IF([test "x$have_crypto" = "xno"],
   ])
 
 
+AC_ARG_ENABLE([holloman],
+  [AS_HELP_STRING([--enable-holloman],
+    [Enable the holloman fingerprinting module (requires AVX2)])],
+  [
+    build_holloman_module=true
+    CFLAGS="$CFLAGS -DHOLLOMAN_MODULE -mavx2 -march=znver2"
+    AC_MSG_NOTICE([Holloman module enabled (in-tree AVX2 sources)])
+  ],
+  [build_holloman_module=false])
+
 
 AM_CONDITIONAL([GCC], [test "x$GCC" = xyes])
 AM_CONDITIONAL([PROTOC], [test "x${PROTOC}" != "x"])
@@ -387,6 +399,7 @@ AM_CONDITIONAL([UB_SANITIZER], [test x$undefined_behaviour_sanitizer = xtrue])
 AM_CONDITIONAL([CUCKOO_MODULE], [test x$build_cuckoo_module = xtrue])
 AM_CONDITIONAL([MAGIC_MODULE], [test x$build_magic_module = xtrue])
 AM_CONDITIONAL([HASH_MODULE], [test x$build_hash_module = xtrue])
+AM_CONDITIONAL([HOLLOMAN_MODULE], [test x$build_holloman_module = xtrue])
 AM_CONDITIONAL([AUTHENTICODE_MODULE], [test x$build_authenticode_module = xtrue])
 AM_CONDITIONAL([DOTNET_MODULE], [test x$build_dotnet_module = xtrue])
 AM_CONDITIONAL([MACHO_MODULE], [test x$build_macho_module = xtrue])

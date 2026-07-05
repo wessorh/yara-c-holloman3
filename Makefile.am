@@ -110,6 +110,21 @@ if HASH_MODULE
 MODULES += libyara/modules/hash/hash.c
 endif
 
+if HOLLOMAN_MODULE
+MODULES += libyara/modules/holloman/holloman.c
+MODULES += libyara/modules/holloman/holloman_avx2.c
+MODULES += libyara/modules/holloman/lanczos_avx2_optimized.c
+MODULES += libyara/modules/holloman/hilbert.c
+MODULES += libyara/modules/holloman/hilbert_mapping.c
+MODULES += libyara/modules/holloman/hilbert_utils.c
+MODULES += libyara/modules/holloman/hilbert_external_buffer.c
+MODULES += libyara/modules/holloman/arch_detect.c
+MODULES += libyara/modules/holloman/hilbert_avx2.s
+MODULES += libyara/modules/holloman/hilbert_mapping_avx2.s
+MODULES += libyara/modules/holloman/hilbert_mapping_avx2_cache_blocking.s
+MODULES += libyara/modules/holloman/hilbert_utils_avx2.s
+endif
+
 if DOTNET_MODULE
 MODULES += libyara/modules/dotnet/dotnet.c
 endif

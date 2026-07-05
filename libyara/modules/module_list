@@ -30,6 +30,10 @@ MODULE(macho)
 MODULE(dex)
 #endif
 
+#ifdef HOLLOMAN_MODULE
+MODULE(holloman)
+#endif
+
 #ifdef PB_TESTS_MODULE
 MODULE(pb_tests)
 #endif
